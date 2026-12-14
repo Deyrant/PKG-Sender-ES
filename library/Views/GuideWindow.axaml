@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PkgSender.Views.GuideWindow"
+         Title="Guía de PKG Sender" Width="480" Height="560"
+        CanResize="False" ShowInTaskbar="False"
+        Background="#202020" Foreground="#F1F3F8" FontFamily="Segoe UI, Inter"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="*,Auto" Margin="24,20">
+    <ScrollViewer Grid.Row="0">
+      <StackPanel Spacing="8">
+        <TextBlock Text="Configuración" FontSize="16" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="1. Haz jailbreak a tu PS5 y envía pkg-receiver.elf (viene en la carpeta de instalación)."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="2. Espera el aviso de la consola «listening on port 12800»."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="3. Pon la consola en la misma red que este PC (Wi-Fi o LAN). No hace falta internet en la consola."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="4. Abre PKG Sender — encuentra la consola sola y te pregunta si cambiar de dirección si ha cambiado."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="5. Pulsa Escanear discos… (o + Añadir carpeta, o suelta archivos/carpetas en la ventana), selecciona juegos y pulsa Enviar PKG."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="6. Los updates y DLC quedan unidos al juego base (mismo title id, p. ej. PPSA12345 — regiones distintas se separan). Pulsa el chip 🔗 de una tarjeta para ver solo esa familia."/>
+        <TextBlock Text="Conexión LAN" FontSize="16" FontWeight="Bold" Margin="0,8,0,0"/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="PKG Sender se conecta a tu PS5/PS4 de dos formas."/>
+        <TextBlock Text="Método 1 — Por un router" FontSize="13" FontWeight="Bold" Margin="0,4,0,0"/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="La opción más fácil: conecta el PC y la consola al mismo router."/>
+        <TextBlock FontSize="12" Foreground="#8B93A5" FontFamily="Consolas, monospace"
+          Text="PC ─────┐&#x0a;        ├── Router&#x0a;PS5/PS4 ┘"/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="No hace falta poner IPs a mano: une el PC (Ethernet o Wi-Fi) y la consola al mismo router, arranca el PKG Receiver en la consola, abre PKG Sender — detecta la consola sola."/>
+        <TextBlock Text="Método 2 — Cable directo" FontSize="13" FontWeight="Bold" Margin="0,4,0,0"/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="PC directo a la consola con un cable Ethernet, sin router. Sin DHCP, hay que poner IPs estáticas en ambos extremos."/>
+        <TextBlock FontSize="12" Foreground="#8B93A5" FontFamily="Consolas, monospace"
+          Text="PC ───── Ethernet ───── PS5/PS4&#x0a;192.168.10.1          192.168.10.2"/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5" Name="DirectPcStep"
+          Text="1) PC — Ajustes de Windows → Red e Internet → Ethernet → Asignación de IP → Editar. Manual + IPv4: 192.168.10.1 / máscara 255.255.255.0, puerta de enlace y DNS vacíos."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="2) Consola — Ajustes de red → IP manual: 192.168.10.2 / máscara 255.255.255.0, puerta de enlace y DNS vacíos."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="3) Arranca el PKG Receiver en la consola y PKG Sender en el PC — en la app elige la dirección del PC, escribe la IP de la consola y pulsa Probar."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" FontWeight="Bold" Foreground="#E8A34C"
+          Text="⚠ NO dejes un cable directo con IP automática: el PC o la consola pueden caer en 169.254.x.x, que PKG Sender ignora a propósito. Si el cable está puesto y no encuentra nada, casi siempre es por eso — pon las IPs estáticas de arriba."/>
+        <TextBlock Text="Consejo de velocidad en PS4" FontSize="16" FontWeight="Bold" Margin="0,8,0,0"/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="En PS4 usa Remote Package Installer (flatz, puerto 12800) — unos 75 MB/s. La vía GoldHEN se queda cerca de 50 MB/s porque la consola pide trozos uno a uno; ese tope está en la consola, no en tu red. PKG Sender prueba RPI primero automáticamente."/>
+        <TextBlock Text="Solución de problemas" FontSize="16" FontWeight="Bold" Margin="0,8,0,0"/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="• «Sin receptor» — el elf no está en marcha en la consola. Envíalo otra vez."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="• «Sin adaptador de red» — este PC no tiene LAN/Wi-Fi activo. Revisa el cable o el Wi-Fi."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5" Name="FirewallTip"
+          Text="• El envío llega pero la descarga no arranca — permite el TCP entrante en el puerto 9898 del Firewall de Windows (el instalador añade esta regla)."/>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8B93A5"
+          Text="• La IP de la consola cambia a menudo (DHCP) — vuelve a abrir la app; te ofrecerá la nueva dirección."/>
+      </StackPanel>
+    </ScrollViewer>
+    <Button Grid.Row="1" Name="CloseButton" Content="Cerrar" MinWidth="120" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+  </Grid>
+</Window>
